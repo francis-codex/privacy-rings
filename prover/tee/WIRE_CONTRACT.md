@@ -17,6 +17,9 @@ The proof routes, `/proving-keys` and the attestation route also answer under th
 `platform` names the format of `evidence`, `dstack-tdx` or `aws-nitro`.
 A client refuses a platform its policy does not name.
 It refuses an attestation without a `gpu` field, and a non-null `gpu` from a platform that hosts no GPU, before the platform's checks.
+A client generates a new random 32-byte nonce for each attestation request and refuses an attestation whose `nonce` is not that value.
+Reusing a nonce, or accepting one the client did not generate, removes the replay protection the binding provides.
+The aws-nitro `timestamp` bound limits document age and does not replace the nonce.
 Every platform binds the client's nonce, the key that requests are encrypted to, and the GPU verdict into a 64-byte value:
 
 ```
